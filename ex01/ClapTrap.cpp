@@ -2,7 +2,7 @@
 
 ClapTrap::ClapTrap(std::string name, int hit, int energy, int attack) : _name(name), 
     _hitPoints(hit), _energyPoints(energy), _attackDamage(attack) {
-    std::cout << "Constructor called" << std::endl;
+    std::cout << " ClapTrap Constructor called" << std::endl;
 }
 
 ClapTrap::ClapTrap(const ClapTrap &other): _name(other._name),_hitPoints(other._hitPoints), _energyPoints(other._energyPoints),
@@ -22,7 +22,7 @@ ClapTrap & ClapTrap::operator=(const ClapTrap &other){
 }
 
 ClapTrap::~ClapTrap(){
-    std::cout << "Destructor called" << std::endl;
+    std::cout << "ClapTrap destructor called" << std::endl;
 }
 
 void ClapTrap::attack(const std::string& target){

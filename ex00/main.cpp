@@ -1,7 +1,7 @@
 #include "ClapTrap.hpp"
 
 int main(){
-    ClapTrap a("Harry",10,10,0);
+    ClapTrap a("Harry");
 
     a.attack("Ron");
     a.takeDamage(4);

@@ -5,13 +5,13 @@
 #include <string>
 
 class ClapTrap{
-    private:
+    protected:
         std::string _name;
         int _hitPoints;
         int _energyPoints;
         int _attackDamage;
     public:
-        ClapTrap(std::string name, int hit, int energy, int attack);
+        ClapTrap(std::string name, int hitP, int energyP, int attackD);
         ClapTrap(const ClapTrap &other);
         ClapTrap &operator=(const ClapTrap &other);
         ~ClapTrap();
