@@ -1,7 +1,6 @@
 #include "ScavTrap.hpp"
 
 ScavTrap::ScavTrap() {
-	_name = "ScsavTrap";
 	_attackDamage = 20;
 	_energyPoints = 50;
 	_hitPoints = 100;
@@ -18,17 +17,17 @@ ScavTrap::ScavTrap(std::string name) {
 
 ScavTrap::ScavTrap(const ScavTrap& other) {
     _name = other._name;
-    _hitPoints = other._hitPoints;  // ДОБАВИТЬ
-    _energyPoints = other._energyPoints;  // ДОБАВИТЬ
-    _attackDamage = other._attackDamage;  // ДОБАВИТЬ
+    _hitPoints = other._hitPoints;
+    _energyPoints = other._energyPoints;
+    _attackDamage = other._attackDamage;
     std::cout << "ScavTrap copy constructor called" << std::endl;
 }
 
 ScavTrap& ScavTrap::operator=(const ScavTrap &other)
 {
-	std::cout << "ScavTrap copy assigment called" << std::endl;
+	std::cout << "ScavTrap copy assignment called" << std::endl;
 	if(this != &other)
-		ScavTrap::operator=(other);
+		ClapTrap::operator=(other);
 	return *this;
 }
 
