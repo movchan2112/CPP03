@@ -4,8 +4,6 @@
 #include "ClapTrap.hpp"
 
 class FragTrap : public ClapTrap {
-    protected:
-        bool guardGateMode;
     public:
         FragTrap(std::string name);
         FragTrap(const FragTrap &other);

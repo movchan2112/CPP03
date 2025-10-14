@@ -12,5 +12,7 @@ int main(){
 
     ScavTrap b("Gendalf");
     b.takeDamage(10);
+    b.ClapTrap::attack("S");
+    b.attack("S1");
     return 0;
 }

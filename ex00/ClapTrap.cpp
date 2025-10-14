@@ -8,6 +8,7 @@ ClapTrap::ClapTrap(std::string name) : _name(name) {
 	std::cout << "Constructor called" << std::endl;
 }
 
+
 ClapTrap::ClapTrap(const ClapTrap &other): _name(other._name),_hitPoints(other._hitPoints), _energyPoints(other._energyPoints),
 _attackDamage(other._attackDamage) {
 	std::cout << "Copy constructor called" << std::endl;
@@ -29,37 +30,36 @@ ClapTrap::~ClapTrap(){
 }
 
 void ClapTrap::attack(const std::string& target){
-	if(this->_hitPoints > 0 && _energyPoints > 0){
+	if(_hitPoints > 0 && _energyPoints > 0){
 		_energyPoints--;
-		std::cout << "ClapTrap " << this->_name << " attacks " << target << " causing "
-		<< this->_attackDamage << " points of damage!" << std::endl;
+		std::cout << "ClapTrap " << _name << " attacks " << target << " causing "
+		<< _attackDamage << " points of damage!" << std::endl;
 	}
 	else{
-		std::cout << "ClapTrap " << this->_name << " can't attack" << std::endl;
+		std::cout << "ClapTrap " << _name << " can't attack" << std::endl;
 	}
 }
 
 void ClapTrap::takeDamage(unsigned int amount){
-	if(this->_hitPoints > 0){
-		this->_hitPoints = this->_hitPoints - amount;
-		if(this->_hitPoints < 0)
-			this->_hitPoints = 0;
-		std::cout << "ClapTrap " << this->_name << " takes " << amount << " points of damage! Remaining HP: "
-	<< this->_hitPoints << std::endl;
-	}
-	else{
-		std::cout << "ClapTrap " << this->_name << " can't take damage " << std::endl;
-	}
+	if(_hitPoints <= 0)
+		std::cout << "ClapTrap " << _name << " can't take damage " << std::endl;
+	else
+		if(amount >= _hitPoints)
+			_hitPoints = 0;
+		else
+			_hitPoints -= static_cast<int>(amount);
+	std::cout << "ClapTrap " << _name << " takes " << amount << " points of damage! Remaining HP: "
+	<< _hitPoints << std::endl;
 }
 
 void ClapTrap::beRepaired(unsigned int amount){
-	if(this->_hitPoints > 0 && this->_energyPoints > 0){
-		this->_hitPoints += amount;
-		this->_energyPoints--;
-		std::cout << "ClapTrap " << this->_name << " repairs itself, recovering " << amount << " hit points! New HP: "
-	<< this->_hitPoints << std::endl;
+	if(_hitPoints > 0 && _energyPoints > 0){
+		_hitPoints += amount;
+		_energyPoints--;
+		std::cout << "ClapTrap " << _name << " repairs itself, recovering " << amount << " hit points! New HP: "
+	<< _hitPoints << std::endl;
 	}
 	else{
-		std::cout << "ClapTrap " << this->_name << " can't repairs itself " << std::endl;
+		std::cout << "ClapTrap " << _name << " can't repairs itself " << std::endl;
 	}
 }

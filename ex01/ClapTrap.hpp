@@ -11,7 +11,7 @@ class ClapTrap{
         int _energyPoints;
         int _attackDamage;
     public:
-        ClapTrap(std::string name, int hitP, int energyP, int attackD);
+        ClapTrap(std::string name);
         ClapTrap(const ClapTrap &other);
         ClapTrap &operator=(const ClapTrap &other);
         ~ClapTrap();
